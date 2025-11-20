@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Myntra Clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8f8f8;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .checkout-grid {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .form-section,
+    .summary-section {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .summary-section {
+      background-color: #fafafa;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .summary-section h2 {
+      margin-bottom: 15px;
+      color: #ff3e6c;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .order-total {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+    }
+
+    .place-order-btn {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #ff3e6c;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .place-order-btn:hover {
+      background-color: #e62e5c;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-grid {
+        flex-direction: column;
+      }
+    }
+
+    /* Payment styles */
+    .payment-section {
+      margin-top: 30px;
+    }
+
+    .payment-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .payment-tabs .tab {
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .payment-tabs .tab.active {
+      border-color: #ff3e6c;
+      color: #ff3e6c;
+      font-weight: bold;
+    }
+
+    .payment-method {
+      padding: 10px 0;
+    }
+  </style>
+</head>
+
+<body>
+ <!-- NAVBAR CONTAINER -->
+ <div id="navbar-container"></div>
+  <div class="container">
+    <h1>Checkout</h1>
+
+    <div class="checkout-grid">
+      <!-- Delivery Form -->
+      <div class="form-section">
+        <h2>Delivery Address</h2>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="address">Full Address</label>
+          <textarea id="address" rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="pincode">Pincode</label>
+          <input type="text" id="pincode" required>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="summary-section">
+        <h2>Order Summary</h2>
+        <div id="summary-items"></div>
+        <div class="order-total" id="order-total">Total: ₹0</div>
+
+        <!-- Payment Section -->
+        <div class="payment-section">
+          <h2>Payment Methods</h2>
+          <div class="payment-tabs">
+            <button type="button" class="tab active" onclick="showPayment('card', event)">Credit/Debit Card</button>
+            <button type="button" class="tab" onclick="showPayment('upi', event)">UPI</button>
+            <button type="button" class="tab" onclick="showPayment('netbanking', event)">Netbanking</button>
+            <button type="button" class="tab" onclick="showPayment('cod', event)">Cash on Delivery</button>
+          </div>
+
+          <div class="payment-method" id="card">
+            <div class="form-group">
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" placeholder="XXXX-XXXX-XXXX-XXXX">
+            </div>
+            <div class="form-group">
+              <label for="card-name">Name on Card</label>
+              <input type="text" id="card-name">
+            </div>
+            <div class="form-group">
+              <label for="card-expiry">Expiry Date</label>
+              <input type="text" id="card-expiry" placeholder="MM/YY">
+            </div>
+            <div class="form-group">
+              <label for="card-cvv">CVV</label>
+              <input type="password" id="card-cvv">
+            </div>
+          </div>
+
+          <div class="payment-method" id="upi" style="display:none;">
+            <div class="form-group">
+              <label for="upi-id">UPI ID</label>
+              <input type="text" id="upi-id" placeholder="example@upi">
+            </div>
+          </div>
+
+          <div class="payment-method" id="netbanking" style="display:none;">
+            <div class="form-group">
+              <label for="bank">Select Bank</label>
+              <select id="bank">
+                <option>HDFC Bank</option>
+                <option>ICICI Bank</option>
+                <option>State Bank of India</option>
+                <option>Axis Bank</option>
+                <option>Kotak Bank</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="payment-method" id="cod" style="display:none;">
+            <p>Pay with cash when your order is delivered.</p>
+          </div>
+        </div>
+
+        <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const summaryContainer = document.getElementById("summary-items");
+    const totalContainer = document.getElementById("order-total");
+    let total = 0;
+
+    if (cart.length === 0) {
+      summaryContainer.innerHTML = "<p>Your cart is empty.</p>";
+      document.querySelector(".place-order-btn").disabled = true;
+    } else {
+      cart.forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("summary-item");
+
+        const price = parseFloat(item.price.replace(/[₹,]/g, '')) || 0;
+        total += price;
+
+        div.innerHTML = `
+          <span>${item.name}</span>
+          <span>₹${price.toFixed(2)}</span>
+        `;
+        summaryContainer.appendChild(div);
+      });
+
+      totalContainer.innerText = "Total: ₹" + total.toFixed(2);
+    }
+
+    function showPayment(method, event) {
+      event.preventDefault();
+      const tabs = document.querySelectorAll('.payment-tabs .tab');
+      const methods = document.querySelectorAll('.payment-method');
+
+      tabs.forEach(tab => tab.classList.remove('active'));
+      methods.forEach(div => div.style.display = 'none');
+
+      document.getElementById(method).style.display = 'block';
+      event.target.classList.add('active');
+    }
+
+    function placeOrder() {
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const address = document.getElementById("address").value;
+      const pincode = document.getElementById("pincode").value;
+      const totalAmount = total.toFixed(2);
+      const activeTab = document.querySelector(".payment-tabs .tab.active").innerText;
+      const orderSummary = JSON.stringify(cart.map(item => item.name + " - ₹" + item.price));
+
+      let paymentDetails = "";
+      if (activeTab === "Credit/Debit Card") {
+        paymentDetails = document.getElementById("card-number").value;
+      } else if (activeTab === "UPI") {
+        paymentDetails = document.getElementById("upi-id").value;
+      } else if (activeTab === "Netbanking") {
+        paymentDetails = document.getElementById("bank").value;
+      } else {
+        paymentDetails = "COD";
+      }
+
+      if (!name || !phone || !address || !pincode) {
+        alert("Please fill all the delivery details.");
+        return;
+      }
+
+      const formData = new URLSearchParams();
+      formData.append("name", name);
+      formData.append("phone", phone);
+      formData.append("address", address);
+      formData.append("pincode", pincode);
+      formData.append("paymentMethod", activeTab);
+      formData.append("paymentDetails", paymentDetails);
+      formData.append("orderSummary", orderSummary);
+      formData.append("totalAmount", totalAmount);
+
+      fetch("save_order.jsp", {
+        method: "POST",
+        body: formData
+      })
+      .then(res => res.text())
+      .then(data => {
+        if (data.includes("success")) {
+          alert("Order placed successfully!\nThank you, " + name + "!");
+          localStorage.removeItem("cart");
+          window.location.href = "index.html";
+        } else {
+          alert("Something went wrong: " + data);
+        }
+      });
+    }
+    
+      // Load the navbar dynamically
+      fetch("../navbar.html")
+        .then(res => res.text())
+        .then(data => {
+          document.getElementById("navbar-container").innerHTML = data;
+          if (typeof updateCartCount === "function") updateCartCount();
+        })
+        .catch(err => console.error("Navbar failed to load:", err));
+  </script>
+
+</body>
+</html>

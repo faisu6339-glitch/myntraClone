@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Account Page</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    @media (max-width: 600px) {
+      .navbar ul {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+      }
+      .navbar ul.show {
+        display: flex;
+      }
+      .navbar .menu-toggle {
+        display: block;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+      }
+    }
+    .menu-toggle {
+      display: none;
+    }
+    .account-container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .tab-buttons {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+    .tab-buttons button {
+      flex: 1;
+      padding: 10px;
+      background-color: #eee;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+    .tab-buttons button.active {
+      background-color: #ff3e6c;
+      color: white;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .form-row label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 10px;
+      background-color: #ff3e6c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover {
+      background-color: #e62e5c;
+    }
+    .forgot {
+      text-align: right;
+      font-size: 14px;
+      margin-top: -8px;
+      margin-bottom: 10px;
+    }
+    .forgot a {
+      color: #ff3e6c;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+ <!-- NAVBAR CONTAINER -->
+ <div id="navbar-container"></div>
+
+
+  <div class="account-container">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="showTab('signin')">Sign In</button>
+      <button class="tab-btn" onclick="showTab('signup')">Sign Up</button>
+    </div>
+
+    <div id="signin" class="tab-content active">
+      <form action="login.jsp" method="POST">
+        <input type="email" name="email" placeholder="Email Address" required />
+        <input type="password" name="password" placeholder="Password" required />
+        <div class="form-row">
+          <label><input type="checkbox" name="remember"> Remember Me</label>
+        </div>
+        <div class="forgot"><a href="#">Forgot Password?</a></div>
+        <button type="submit">Sign In</button>
+      </form>
+    </div>
+
+    <div id="signup" class="tab-content">
+      <form action="register.jsp" method="POST" onsubmit="return validatePassword()">
+        <input type="text" name="name" placeholder="Full Name" required />
+        <input type="text" name="username" placeholder="Username" required />
+        <input type="email" name="email" placeholder="Email Address" required />
+        <input type="tel" name="phone" placeholder="Phone Number" required />
+        <select name="gender" required>
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+        <input type="date" name="dob" required />
+        <textarea name="address" placeholder="Address" rows="3" required></textarea>
+        <input type="password" id="password" name="password" placeholder="Password" required />
+        <input type="password" id="confirm_password" placeholder="Confirm Password" required />
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+     
+      // Load the navbar dynamically
+      fetch("navbar.html")
+        .then(res => res.text())
+        .then(data => {
+          document.getElementById("navbar-container").innerHTML = data;
+          if (typeof updateCartCount === "function") updateCartCount();
+        })
+        .catch(err => console.error("Navbar failed to load:", err));
+
+    function showTab(tabId) {
+      const contents = document.querySelectorAll('.tab-content');
+      const buttons = document.querySelectorAll('.tab-btn');
+      contents.forEach(c => c.classList.remove('active'));
+      buttons.forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    function validatePassword() {
+      const pass = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm_password').value;
+      if (pass !== confirm) {
+        alert("Passwords do not match!");
+        return false;
+      }
+      return true;
+    }
+
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("show");
+    }
+  </script>
+
+</body>
+</html>

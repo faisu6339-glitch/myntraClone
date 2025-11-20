@@ -1,0 +1,219 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  padding: 0 20px;
+}
+
+/* =================== BANNER =================== */
+.myx-indexContainer2 {
+  position: relative;
+  width: 100%;
+  height: 20vh;
+  background: linear-gradient(to right, #ff3f6c, #ff905a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  margin: 40px 0;
+  transition: transform 0.3s ease-in-out;
+}
+
+.myx-indexContainer2:hover {
+  transform: scale(1.02);
+}
+
+.text-banner-container2 {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 25px 50px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  animation: fadeInUp 1s ease;
+}
+
+.text-banner2 {
+  font-size: 2rem;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.3);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .myx-indexContainer2 {
+    height: 40vh;
+  }
+
+  .text-banner2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .text-banner2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* =================== ITEM CARDS =================== */
+.items-container {
+  width: 90%;
+  margin: 120px auto 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.item {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.item:hover {
+  transform: translateY(-5px);
+}
+
+.item-image {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.rating {
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.Company-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 6px;
+  color: #555;
+}
+
+.item-name {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  color: #ff3e6c;
+}
+
+.price-block {
+  margin-bottom: 10px;
+}
+
+.current-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.original-price {
+  font-size: 14px;
+  text-decoration: line-through;
+  color: #999;
+}
+
+.discount {
+  font-size: 14px;
+  color: green;
+  font-weight: 600;
+}
+
+.add-to-cart {
+  width: 100%;
+  padding: 10px;
+  background-color: #ff3e6c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-to-cart:hover {
+  background-color: #e62e5c;
+}
+
+.add-to-wishlist {
+  padding: 10px 20px;
+  background-color: transparent;
+  border: 2px solid #ff3f6c;
+  color: #ff3f6c;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-to-wishlist:hover {
+  background-color: #ff3f6c;
+  color: white;
+}
+
+.add-to-wishlist.active {
+  background-color: #ff3f6c;
+  color: white;
+}
+
+.add-to-wishlist i {
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.add-to-wishlist.active i {
+  font-weight: bold;
+  color: white;
+}
+
+.add-to-wishlist.active i::before {
+  content: '\f004'; /* Solid heart from FontAwesome */
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+}

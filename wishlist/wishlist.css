@@ -1,0 +1,138 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f7f7f7;
+    color: #333;
+  }
+  
+  #navbar-container {
+    margin-bottom: 20px;
+  }
+  
+  .wishlist-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+  }
+  
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ff3f6c;
+    font-size: 2rem;
+  }
+  
+  .wishlist-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  
+  .wishlist-item {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    padding: 16px;
+    width: 250px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+  
+  .wishlist-item:hover {
+    transform: translateY(-5px);
+  }
+  
+  .wishlist-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  
+  .item-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+  
+  .company-name {
+    font-size: 14px;
+    color: #777;
+  }
+  
+  .price {
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #444;
+  }
+  
+  .remove-wishlist {
+    background-color: #ff3f6c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+  }
+  
+  .remove-wishlist:hover {
+    background-color: #e62e5c;
+  }
+  
+  .empty-message {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 40px;
+    color: #555;
+  }
+  .add-to-cart-from-wishlist {
+    background-color: #28a745; /* Bootstrap green */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background 0.3s ease;
+  }
+  
+  .add-to-cart-from-wishlist:hover {
+    background-color: #218838; /* Darker green on hover */
+  }
+  
+  /* -------------------- Responsive Design -------------------- */
+  
+  @media (max-width: 768px) {
+    .wishlist-items {
+      gap: 16px;
+    }
+  
+    .wishlist-item {
+      width: 45%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .wishlist-item {
+      width: 90%;
+    }
+  
+    h1 {
+      font-size: 1.5rem;
+    }
+  
+    .item-name {
+      font-size: 16px;
+    }
+  
+    .price {
+      font-size: 14px;
+    }
+  }
+  

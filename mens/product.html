@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Page</title>
+  <link rel="stylesheet" href="men.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fff;
+      margin: 0;
+      padding: 0;
+      color: #282c3f;
+    }
+  
+    .product-detail {
+      display: flex;
+      flex-direction: column;
+      padding: 40px 5%;
+      max-width: 1200px;
+      margin: auto;
+    }
+  
+    .product-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+  
+    .main-product-img {
+      width: 400px;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+  
+    .product-info {
+      flex: 1;
+    }
+  
+    .product-info h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+  
+    .product-info p {
+      font-size: 16px;
+      margin: 8px 0;
+    }
+  
+    .product-info del {
+      color: #878787;
+      margin-left: 8px;
+    }
+  
+    .discount {
+      color: #ff3f6c;
+      font-weight: 500;
+      margin-left: 8px;
+    }
+  
+    .add-to-cart {
+      padding: 12px 24px;
+      background-color: #ff3f6c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      transition: background 0.3s ease;
+    }
+  
+    .add-to-cart:hover {
+      background-color: #e62e5c;
+    }
+  
+    hr {
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin: 24px 0;
+    }
+  
+    h3,
+    h4 {
+      margin-top: 24px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+  
+    ul {
+      padding-left: 20px;
+      line-height: 1.6;
+    }
+  
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: #ff3f6c;
+      font-weight: 500;
+    }
+  
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+  
+  <!-- Product Detail Section -->
+  <section class="product-detail" id="product-detail"></section>
+
+  <script>
+    // Ensure cart is initialized
+    if (!localStorage.getItem('cart')) {
+      localStorage.setItem('cart', JSON.stringify([]));
+    }
+  
+    // Load navbar
+    fetch("../navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+        updateCartCount();
+      })
+      .catch(err => {
+        console.error("Navbar load error:", err);
+        updateCartCount();
+      });
+  
+    const productData = {
+      1: {
+        title: "Jockey Shirt",
+        brand: "Jockey",
+        price: "₹799",
+        original: "₹999",
+        discount: "20% off",
+        rating: "4.5",
+        image: "assets/emn1.png",
+        description: "Comfortable and stylish men's shirt made with premium cotton. Perfect for casual and formal wear.",
+      },
+      2: {
+        title: "Levi's Tee",
+        brand: "Levi's",
+        price: "₹999",
+        original: "₹1299",
+        discount: "25% off",
+        rating: "4.3",
+        image: "assets/emn2.png",
+        description: "Premium Levi's tee with ultra-soft cotton. Ideal for casual styling with jeans or joggers.",
+      },
+      3: {
+        title: "U.S. Polo Shirt",
+        brand: "U.S. Polo",
+        price: "₹1099",
+        original: "₹1399",
+        discount: "22% off",
+        rating: "4.6",
+        image: "assets/emn3.png",
+        description: "Smart U.S. Polo shirt with breathable fabric. Suitable for all-day wear in style.",
+      }
+    };
+  
+    const detailSection = document.getElementById("product-detail");
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get("id");
+  
+    if (id && productData[id]) {
+      const data = productData[id];
+  
+      detailSection.innerHTML = `
+        <a href="men.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Products</a>
+        <div class="product-wrapper">
+          <img src="${data.image}" alt="${data.title}" class="main-product-img" />
+          <div class="product-info">
+            <h2>${data.title}</h2>
+            <p><strong>Brand:</strong> ${data.brand}</p>
+            <p><strong>Price:</strong> ${data.price} <del>${data.original}</del> <span class="discount">${data.discount}</span></p>
+            <p><strong>Rating:</strong> ${data.rating} ★</p>
+            <p><strong>Description:</strong> ${data.description}</p>
+            <button class="add-to-cart" id="addToCartBtn">Add to Cart</button>
+            <hr>
+            <h3>Delivery Options</h3>
+            <p><strong>Enter pincode:</strong> Please enter PIN code to check delivery time &amp; Pay on Delivery availability.</p>
+            <ul>
+              <li>100% Original Products</li>
+              <li>Pay on delivery might be available</li>
+              <li>Easy 10 days returns and exchanges</li>
+            </ul>
+            <h3>Best Offers</h3>
+            <ul>
+              <li><strong>Best Price:</strong> Rs. 311 on orders above Rs. 1049 (first purchase)</li>
+              <li>10% Discount on IDFC FIRST SWYP Credit Card</li>
+              <li>10% Discount on HSBC Credit Cards</li>
+              <li>10% Discount on HDFC Bank Credit &amp; Debit Cards EMI</li>
+              <li>7.5% Discount on Myntra Kotak Credit Card</li>
+            </ul>
+            <h3>Product Details</h3>
+            <p>Solid color, short sleeves, round neck.</p>
+            <h4>Size &amp; Fit</h4>
+            <p>The model (height 6') is wearing a size M</p>
+            <h4>Material &amp; Care</h4>
+            <p>100% Cotton. Machine wash cold. Tumble dry low.</p>
+            <h4>Specifications</h4>
+            <ul>
+              <li><strong>Fabric:</strong> Cotton</li>
+              <li><strong>Neck:</strong> Round</li>
+              <li><strong>Sleeve:</strong> Short</li>
+              <li><strong>Type:</strong> Regular</li>
+            </ul>
+          </div>
+        </div>
+      `;
+  
+      // Add to cart functionality
+      const addBtn = detailSection.querySelector("#addToCartBtn");
+      if (addBtn) {
+        addBtn.addEventListener("click", () => {
+          const product = {
+            id: id,
+            name: data.title,
+            brand: data.brand,
+            price: data.price,
+            image: data.image,
+          };
+  
+          let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  
+          if (!cart.some(p => p.id === product.id)) {
+            cart.push(product);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(`${data.title} added to cart!`);
+          } else {
+            alert("This item is already in your cart.");
+          }
+  
+          updateCartCount();
+        });
+      }
+    } else {
+      detailSection.innerHTML = `<p style="padding:20px; font-size:18px;">❌ Product not found.</p>`;
+    }
+  
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const icon = document.getElementById("cart-count");
+      if (icon) icon.textContent = cart.length;
+    }
+  </script>
+</body>
+</html>
